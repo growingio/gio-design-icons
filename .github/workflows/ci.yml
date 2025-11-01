@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup Node.js
         id: node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 'lts/*'
       - name: Cache Node.js modules
@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup Node.js
         id: node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ needs.install.outputs.node-version }}
       - name: Restore Node.js modules
