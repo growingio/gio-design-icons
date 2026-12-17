@@ -5,26 +5,32 @@ on:
   push:
     branches:
       - master
+permissions:
+  contents: read
+
 jobs:
   install:
     name: Install dependencies
+    outputs:
+      node-version: ${{ steps.node.outputs.node-version }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
       - name: Setup Node.js
+        id: node
         uses: actions/setup-node@v4
         with:
-          node-version: 16
+          node-version: 'lts/*'
       - name: Cache Node.js modules
         id: cache-node-modules
         uses: actions/cache@v4
         with:
           path: node_modules
-          key: ${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          key: ${{ runner.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('yarn.lock') }}
       - name: Install
         if: ${{ steps.cache-node-modules.outputs.cache-hit != 'true' }}
-        run: yarn install
+        run: yarn install --frozen-lockfile
   build:
     name: Build Package
     needs: install
@@ -33,14 +39,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
       - name: Setup Node.js
+        id: node
         uses: actions/setup-node@v4
         with:
-          node-version: 16
+          node-version: ${{ needs.install.outputs.node-version }}
       - name: Restore Node.js modules
+        id: cache-node-modules
         uses: actions/cache@v4
         with:
           path: node_modules
-          key: ${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          key: ${{ runner.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('yarn.lock') }}
+      - name: Install
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
+        run: yarn install --frozen-lockfile
       - name: Generate icons
         run: yarn generate
       - name: Build package
