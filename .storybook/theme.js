@@ -1,5 +1,4 @@
 import { create } from '@storybook/theming/create';
-import { getPreferredColorScheme } from '@storybook/theming/dist/esm/utils';
 
 const baseTheme = {
   fontBase: '"PingFang SC", sans-serif',
@@ -19,6 +18,6 @@ const lightTheme = create({
   brandImage: '/logo-black.svg',
 });
 
-const theme = getPreferredColorScheme() === 'dark' ? darkTheme : lightTheme;
+const theme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? darkTheme : lightTheme;
 
 export default theme;
