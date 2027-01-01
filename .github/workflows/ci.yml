@@ -24,7 +24,7 @@ jobs:
           node-version: 'lts/*'
       - name: Cache Node.js modules
         id: cache-node-modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: ${{ runner.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('yarn.lock') }}
@@ -45,7 +45,7 @@ jobs:
           node-version: ${{ needs.install.outputs.node-version }}
       - name: Restore Node.js modules
         id: cache-node-modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: ${{ runner.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('yarn.lock') }}
